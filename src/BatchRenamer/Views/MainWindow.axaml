@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:BatchRenamer.Views"
+        x:Class="BatchRenamer.Views.MainWindow"
+        Title="BatchRenamer"
+        Width="1200"
+        Height="700"
+        MinWidth="800"
+        MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+        <!-- 底部状态栏 -->
+        <Border DockPanel.Dock="Bottom"
+                Background="#F1F5F9"
+                BorderBrush="#E2E8F0"
+                BorderThickness="0,1,0,0"
+                Padding="16,8">
+            <TextBlock Text="{Binding StatusText}"
+                       FontSize="12"
+                       Foreground="#64748B" />
+        </Border>
+
+        <!-- 底部按钮区 -->
+        <Border DockPanel.Dock="Bottom"
+                Background="White"
+                BorderBrush="#E2E8F0"
+                BorderThickness="0,1,0,0"
+                Padding="16">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                <Button Content="导入文件"
+                        Command="{Binding OpenFilesCommand}"
+                        Grid.Column="0"
+                        Margin="0,0,8,0"
+                        Padding="16,8" />
+
+                <Button Content="导入文件夹"
+                        Command="{Binding OpenFolderCommand}"
+                        Grid.Column="1"
+                        Margin="0,0,8,0"
+                        Padding="16,8" />
+
+                <Button Content="开始重命名"
+                        Command="{Binding ExecuteRenameCommand}"
+                        Grid.Column="3"
+                        HorizontalAlignment="Right"
+                        Padding="24,8"
+                        Background="#2563EB"
+                        Foreground="White" />
+            </Grid>
+        </Border>
+
+        <!-- 主内容区 -->
+        <Grid ColumnDefinitions="320,8,*">
+            <!-- 左侧规则配置区 -->
+            <views:RulePanelView Grid.Column="0"
+                                 DataContext="{Binding RuleConfig}"
+                                 Margin="16,16,0,16" />
+
+            <!-- 分隔 -->
+            <GridSplitter Grid.Column="1"
+                          Width="8"
+                          Background="Transparent" />
+
+            <!-- 右侧文件列表 -->
+            <views:FileListView Grid.Column="2"
+                                DataContext="{Binding FileList}"
+                                Margin="0,16,16,16" />
+        </Grid>
+    </DockPanel>
+</Window>

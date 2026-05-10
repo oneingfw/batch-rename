@@ -1,0 +1,98 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:BatchRenamer.Models"
+             xmlns:enums="using:BatchRenamer.Models.Enums"
+             x:Class="BatchRenamer.App"
+             RequestedThemeVariant="Light">
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+
+    <Application.DataTemplates>
+        <!-- 替换规则模板 -->
+        <DataTemplate DataType="models:ReplaceRule">
+            <StackPanel Spacing="6">
+                <TextBox Watermark="查找文本"
+                         Text="{Binding SearchText}" />
+                <TextBox Watermark="替换文本"
+                         Text="{Binding ReplaceText}" />
+                <CheckBox Content="区分大小写"
+                          IsChecked="{Binding CaseSensitive}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- 添加规则模板 -->
+        <DataTemplate DataType="models:AddRule">
+            <StackPanel Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <RadioButton Content="前缀"
+                                 GroupName="AddPos"
+                                 IsChecked="{Binding IsPrefix}" />
+                    <RadioButton Content="后缀"
+                                 GroupName="AddPos"
+                                 IsChecked="{Binding IsSuffix}" />
+                </StackPanel>
+                <TextBox Watermark="添加文本"
+                         Text="{Binding Text}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- 编号规则模板 -->
+        <DataTemplate DataType="models:NumberRule">
+            <StackPanel Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="起始" VerticalAlignment="Center" />
+                    <NumericUpDown Value="{Binding StartNumber}"
+                                   Minimum="0"
+                                   Width="100" />
+                    <TextBlock Text="步长" VerticalAlignment="Center" />
+                    <NumericUpDown Value="{Binding Step}"
+                                   Minimum="1"
+                                   Width="100" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock Text="位数" VerticalAlignment="Center" />
+                    <NumericUpDown Value="{Binding Digits}"
+                                   Minimum="1"
+                                   Maximum="10"
+                                   Width="100" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <RadioButton Content="前缀"
+                                 GroupName="NumPos"
+                                 IsChecked="{Binding IsPrefix}" />
+                    <RadioButton Content="后缀"
+                                 GroupName="NumPos"
+                                 IsChecked="{Binding IsSuffix}" />
+                </StackPanel>
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- 大小写规则模板 -->
+        <DataTemplate DataType="models:CaseRule">
+            <StackPanel Spacing="6">
+                <RadioButton Content="全部大写"
+                             GroupName="CaseType"
+                             IsChecked="{Binding IsUpper}" />
+                <RadioButton Content="全部小写"
+                             GroupName="CaseType"
+                             IsChecked="{Binding IsLower}" />
+                <RadioButton Content="首字母大写"
+                             GroupName="CaseType"
+                             IsChecked="{Binding IsTitleCase}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- 正则规则模板 -->
+        <DataTemplate DataType="models:RegexRule">
+            <StackPanel Spacing="6">
+                <TextBox Watermark="正则表达式"
+                         Text="{Binding Pattern}" />
+                <TextBox Watermark="替换模式"
+                         Text="{Binding Replacement}" />
+                <CheckBox Content="区分大小写"
+                          IsChecked="{Binding CaseSensitive}" />
+            </StackPanel>
+        </DataTemplate>
+    </Application.DataTemplates>
+</Application>

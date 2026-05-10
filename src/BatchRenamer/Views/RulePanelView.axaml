@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BatchRenamer.Views.RulePanelView">
+
+    <Border Background="White"
+            BorderBrush="#E2E8F0"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="16">
+
+        <StackPanel Spacing="16">
+            <TextBlock Text="重命名规则"
+                       FontSize="16"
+                       FontWeight="Bold" />
+
+            <!-- 规则类型选择 -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="规则类型" FontSize="12" Foreground="#64748B" />
+                <ComboBox ItemsSource="{Binding RuleTypes}"
+                          SelectedItem="{Binding SelectedRuleType}"
+                          HorizontalAlignment="Stretch" />
+            </StackPanel>
+
+            <!-- 添加规则按钮 -->
+            <Button Content="添加规则"
+                    Command="{Binding AddRuleCommand}"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center" />
+
+            <!-- 规则列表 -->
+            <ItemsControl ItemsSource="{Binding Rules}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#F8FAFC"
+                                BorderBrush="#E2E8F0"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="12"
+                                Margin="0,4">
+
+                            <StackPanel Spacing="8">
+                                <!-- 规则标题 -->
+                                <DockPanel>
+                                    <TextBlock Text="{Binding RuleName}"
+                                               FontWeight="SemiBold"
+                                               DockPanel.Dock="Left" />
+
+                                    <Button Content="删除"
+                                            Tag="{Binding}"
+                                            Click="OnRemoveRuleClick"
+                                            DockPanel.Dock="Right"
+                                            HorizontalAlignment="Right"
+                                            Padding="4,2"
+                                            FontSize="12" />
+                                </DockPanel>
+
+                                <!-- 规则参数占位 - 通过代码动态加载 -->
+                                <ContentControl Content="{Binding}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Border>
+</UserControl>
